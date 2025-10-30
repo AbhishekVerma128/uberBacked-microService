@@ -1,0 +1,8 @@
+FROM node:18
+WORKDIR /app
+COPY package*.json ./
+# install modules inside container and ensure native modules are built for Linux
+RUN npm install --unsafe-perm
+COPY . .
+EXPOSE 3001
+CMD ["node", "server.js"]
